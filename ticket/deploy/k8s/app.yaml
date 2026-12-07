@@ -1,0 +1,123 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ticket
+spec:
+  selector:
+    matchLabels:
+      app: ticket
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: ticket
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: ticket
+          image: ticket-app:k8s
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: management
+              containerPort: 9091
+          env:
+            - name: APP_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres:5432/ticket
+            - name: SPRING_DATASOURCE_USERNAME
+              value: ticket
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ticket-secrets
+                  key: postgres-password
+            - name: SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE
+              value: "10"
+            - name: SPRING_DATASOURCE_HIKARI_MINIMUMIDLE
+              value: "2"
+            - name: SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT
+              value: "2000"
+            - name: SPRING_DATASOURCE_HIKARI_VALIDATIONTIMEOUT
+              value: "1000"
+            - name: SPRING_FLYWAY_CONNECTRETRIES
+              value: "10"
+            - name: SPRING_FLYWAY_CONNECTRETRIESINTERVAL
+              value: 5s
+            - name: SPRING_DATA_REDIS_HOST
+              value: redis
+            - name: SPRING_DATA_REDIS_PORT
+              value: "6379"
+            - name: TICKET_QUEUE_SIGNING_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: ticket-secrets
+                  key: queue-signing-secret
+            - name: TICKET_MOCK_PAYMENT_CALLBACK_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ticket-secrets
+                  key: mock-payment-token
+            - name: MANAGEMENT_SERVER_ADDRESS
+              value: "0.0.0.0"
+            - name: MANAGEMENT_SERVER_PORT
+              value: "9091"
+            - name: MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED
+              value: "true"
+            - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_LIVENESS_INCLUDE
+              value: livenessState
+            - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_LIVENESS_ADDITIONALPATH
+              value: "server:/health"
+            - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE
+              value: readinessState,db
+            - name: MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_ADDITIONALPATH
+              value: "management:/health"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 384Mi
+            limits:
+              cpu: "1"
+              memory: 768Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 2
+            timeoutSeconds: 2
+            failureThreshold: 60
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: management
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ticket
+spec:
+  type: NodePort
+  selector:
+    app: ticket
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

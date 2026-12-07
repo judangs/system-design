@@ -1,0 +1,5 @@
+# Playwright test sources as run before frontend implementation:
+# tests/e2e/booking.spec.mjs: e42c36df52caa2b2774b0e6f88244866f49105090a0ce1e6cb649ee3527d3fcb
+# tests/e2e/playwright.config.mjs: e53998bbed0c03eb81c9c0ec1a16d153d407f3fd1411dfd1ad56ca00aaea045e
+fd521bfd33bdabed69db2e8cf3750f95ca1117b8a5588092a53c40258a1a1386  chapter-12-red.txt
+0eee2614c5801e91a9883bb429f362063262c40cad0cbdaf7b2311918e651a44  chapter-12-browser-blocked.txt

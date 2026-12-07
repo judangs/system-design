@@ -1,0 +1,135 @@
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+23:50:52.270 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.272 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.273 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+23:50:52.597 [main] WARN org.springframework.web.servlet.PageNotFound -- No mapping for POST /api/mock-payments/e5e3a576-052b-4453-9407-3d89e74871fa/callback
+23:50:52.599 [main] WARN org.springframework.web.servlet.PageNotFound -- No endpoint POST /api/mock-payments/e5e3a576-052b-4453-9407-3d89e74871fa/callback.
+23:50:52.611 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.611 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.611 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.619 [main] WARN org.springframework.web.servlet.PageNotFound -- No mapping for POST /api/mock-payments/5193f3ec-d992-44d3-be3b-d788b4a4f81c/callback
+23:50:52.619 [main] WARN org.springframework.web.servlet.PageNotFound -- No endpoint POST /api/mock-payments/5193f3ec-d992-44d3-be3b-d788b4a4f81c/callback.
+23:50:52.626 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.626 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.626 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.636 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.637 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.637 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.641 [main] WARN org.springframework.web.servlet.PageNotFound -- No mapping for POST /api/mock-payments/44d4bebc-4773-42b0-ab43-ddca9e412a72/callback
+23:50:52.642 [main] WARN org.springframework.web.servlet.PageNotFound -- No endpoint POST /api/mock-payments/44d4bebc-4773-42b0-ab43-ddca9e412a72/callback.
+23:50:52.646 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.646 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.646 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.659 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.659 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.659 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.688 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.688 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.688 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.698 [main] WARN org.springframework.web.servlet.PageNotFound -- No mapping for POST /api/mock-payments/bdd4feea-6c80-45b4-95e3-aaecb439220c/callback
+23:50:52.699 [main] WARN org.springframework.web.servlet.PageNotFound -- No endpoint POST /api/mock-payments/bdd4feea-6c80-45b4-95e3-aaecb439220c/callback.
+23:50:52.705 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.705 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.705 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.710 [main] WARN org.springframework.web.servlet.PageNotFound -- No mapping for POST /api/mock-payments/67211fea-5657-4035-b2c4-fb4929ba6f61/callback
+23:50:52.710 [main] WARN org.springframework.web.servlet.PageNotFound -- No endpoint POST /api/mock-payments/67211fea-5657-4035-b2c4-fb4929ba6f61/callback.
+23:50:52.713 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.713 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.713 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.720 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.720 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.720 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.729 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.729 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.729 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.736 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.736 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.736 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+23:50:52.742 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+23:50:52.742 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+23:50:52.742 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+
+Test run finished after 1165 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[        13 tests found           ]
+[         0 tests skipped         ]
+[        13 tests started         ]
+[         0 tests aborted         ]
+[         3 tests successful      ]
+[        10 tests failed          ]
+
+
+Failures (10):
+  JUnit Jupiter:PaymentFlowTests:failed callback never sells the seat and duplicate delivery is stable()
+    MethodSource [className = 'org.study.booking.PaymentFlowTests', methodName = 'failed callback never sells the seat and duplicate delivery is stable', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <200> but was: <404>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:636)
+       org.study.booking.PaymentFlowTests.expect(PaymentFlowTests.kt:223)
+       org.study.booking.PaymentFlowTests.json(PaymentFlowTests.kt:227)
+       org.study.booking.PaymentFlowTests.failed callback never sells the seat and duplicate delivery is stable(PaymentFlowTests.kt:136)
+  JUnit Jupiter:PaymentFlowTests:callback rejects missing or invalid mock payment token()
+    MethodSource [className = 'org.study.booking.PaymentFlowTests', methodName = 'callback rejects missing or invalid mock payment token', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <403> but was: <404>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:636)
+       org.study.booking.PaymentFlowTests.expect(PaymentFlowTests.kt:223)
+       org.study.booking.PaymentFlowTests.callback rejects missing or invalid mock payment token(PaymentFlowTests.kt:152)
+  JUnit Jupiter:PaymentFlowTests:confirm at four minutes fifty nine seconds is accepted as pending and leaves the seat held()
+    MethodSource [className = 'org.study.booking.PaymentFlowTests', methodName = 'confirm at four minutes fifty nine seconds is accepted as pending and leaves the seat held', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: {"confirmedAt":"2027-01-01T00:04:59Z","id":"acd407ff-6d5d-4898-9fba-b3e1fbf38046","performanceId":"p1","seatId":"A1"} ==> expected: <202> but was: <200>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:636)
+       org.study.booking.PaymentFlowTests.expect(PaymentFlowTests.kt:223)
+       org.study.booking.PaymentFlowTests.json(PaymentFlowTests.kt:227)
+       org.study.booking.PaymentFlowTests.confirm at four minutes fifty nine seconds is accepted as pending and leaves the seat held(PaymentFlowTests.kt:38)
+  JUnit Jupiter:PaymentFlowTests:successful callback sells the seat once and later callbacks are stable()
+    MethodSource [className = 'org.study.booking.PaymentFlowTests', methodName = 'successful callback sells the seat once and later callbacks are stable', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <200> but was: <404>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:636)
+       org.study.booking.PaymentFlowTests.expect(PaymentFlowTests.kt:223)
+       org.study.booking.PaymentFlowTests.json(PaymentFlowTests.kt:227)
+       org.study.booking.PaymentFlowTests.successful callback sells the seat once and later callbacks are stable(PaymentFlowTests.kt:94)
+  JUnit Jupiter:PaymentFlowTests:self rehold returns the original hold without extending it()
+    MethodSource [className = 'org.study.booking.PaymentFlowTests', methodName = 'self rehold returns the original hold without extending it', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <200> but was: <409>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:636)
+       org.study.booking.PaymentFlowTests.expect(PaymentFlowTests.kt:223)
+       org.study.booking.PaymentFlowTests.json(PaymentFlowTests.kt:227)
+       org.study.booking.PaymentFlowTests.self rehold returns the original hold without extending it(PaymentFlowTests.kt:81)
+  JUnit Jupiter:PaymentFlowTests:a late success callback requires a refund and never sells the expired seat(long):[1] 300
+    MethodSource [className = 'org.study.booking.PaymentFlowTests', methodName = 'a late success callback requires a refund and never sells the expired seat', methodParameterTypes = 'long']
+    => org.opentest4j.AssertionFailedError: expected: <200> but was: <404>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:636)
+       org.study.booking.PaymentFlowTests.expect(PaymentFlowTests.kt:223)
+       org.study.booking.PaymentFlowTests.json(PaymentFlowTests.kt:227)
+       org.study.booking.PaymentFlowTests.a late success callback requires a refund and never sells the expired seat(PaymentFlowTests.kt:110)
+  JUnit Jupiter:PaymentFlowTests:a late success callback requires a refund and never sells the expired seat(long):[2] 301
+    MethodSource [className = 'org.study.booking.PaymentFlowTests', methodName = 'a late success callback requires a refund and never sells the expired seat', methodParameterTypes = 'long']
+    => org.opentest4j.AssertionFailedError: expected: <200> but was: <404>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:636)
+       org.study.booking.PaymentFlowTests.expect(PaymentFlowTests.kt:223)
+       org.study.booking.PaymentFlowTests.json(PaymentFlowTests.kt:227)
+       org.study.booking.PaymentFlowTests.a late success callback requires a refund and never sells the expired seat(PaymentFlowTests.kt:110)
+  JUnit Jupiter:PaymentFlowTests:confirm requires a nonblank idempotency key at most 128 characters long()
+    MethodSource [className = 'org.study.booking.PaymentFlowTests', methodName = 'confirm requires a nonblank idempotency key at most 128 characters long', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: {"confirmedAt":"2027-01-01T00:00:00Z","id":"0abbe64f-daa4-4d30-8af7-3f5b261184c8","performanceId":"p1","seatId":"A1"} ==> expected: <400> but was: <200>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:636)
+       org.study.booking.PaymentFlowTests.expect(PaymentFlowTests.kt:223)
+       org.study.booking.PaymentFlowTests.confirm requires a nonblank idempotency key at most 128 characters long(PaymentFlowTests.kt:71)
+  JUnit Jupiter:PaymentFlowTests:a late success callback preserves a replacement hold()
+    MethodSource [className = 'org.study.booking.PaymentFlowTests', methodName = 'a late success callback preserves a replacement hold', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <201> but was: <409>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:636)
+       org.study.booking.PaymentFlowTests.expect(PaymentFlowTests.kt:223)
+       org.study.booking.PaymentFlowTests.json(PaymentFlowTests.kt:227)
+       org.study.booking.PaymentFlowTests.a late success callback preserves a replacement hold(PaymentFlowTests.kt:121)
+  JUnit Jupiter:PaymentFlowTests:same key replays original pending response after settlement and a new key returns the booking()
+    MethodSource [className = 'org.study.booking.PaymentFlowTests', methodName = 'same key replays original pending response after settlement and a new key returns the booking', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: {"confirmedAt":"2027-01-01T00:00:00Z","id":"3e6956d5-79ec-4ab4-9e8e-3ff526c5e4ab","performanceId":"p1","seatId":"A1"} ==> expected: <202> but was: <200>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:636)
+       org.study.booking.PaymentFlowTests.expect(PaymentFlowTests.kt:223)
+       org.study.booking.PaymentFlowTests.json(PaymentFlowTests.kt:227)
+       org.study.booking.PaymentFlowTests.same key replays original pending response after settlement and a new key returns the booking(PaymentFlowTests.kt:160)

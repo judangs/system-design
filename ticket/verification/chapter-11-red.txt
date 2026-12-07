@@ -1,0 +1,44 @@
+Compiled Kotlin against cached dependencies and API-signature-only stubs for Kafka only
+ABORTED Minikube service executes queue seats hold payment and sold workflow(): Assumption failed: BLOCKED: no reachable Minikube cluster: error: context "minikube" does not exist
+
+Test run finished after 528 ms
+[         3 containers found      ]
+[         0 containers skipped    ]
+[         3 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         0 containers failed     ]
+[         5 tests found           ]
+[         0 tests skipped         ]
+[         5 tests started         ]
+[         1 tests aborted         ]
+[         0 tests successful      ]
+[         4 tests failed          ]
+
+
+Failures (4):
+  JUnit Jupiter:KubernetesManifestTests:manifest values cap PostgreSQL use within budget even during a rollout at max replicas()
+    MethodSource [className = 'org.study.k8s.KubernetesManifestTests', methodName = 'manifest values cap PostgreSQL use within budget even during a rollout at max replicas', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: missing deploy/k8s/app.yaml ==> expected: <true> but was: <false>
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+       org.study.k8s.KubernetesManifestTests.resource(KubernetesManifestTests.kt:140)
+       org.study.k8s.KubernetesManifestTests.manifest values cap PostgreSQL use within budget even during a rollout at max replicas(KubernetesManifestTests.kt:79)
+  JUnit Jupiter:KubernetesManifestTests:app service routes to the deployment and probes keep readiness separate from liveness()
+    MethodSource [className = 'org.study.k8s.KubernetesManifestTests', methodName = 'app service routes to the deployment and probes keep readiness separate from liveness', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: missing deploy/k8s/app.yaml ==> expected: <true> but was: <false>
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+       org.study.k8s.KubernetesManifestTests.resource(KubernetesManifestTests.kt:140)
+       org.study.k8s.KubernetesManifestTests.app service routes to the deployment and probes keep readiness separate from liveness(KubernetesManifestTests.kt:17)
+  JUnit Jupiter:KubernetesManifestTests:PostgreSQL and Redis use StatefulSets with durable claims and internal services()
+    MethodSource [className = 'org.study.k8s.KubernetesManifestTests', methodName = 'PostgreSQL and Redis use StatefulSets with durable claims and internal services', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: missing deploy/k8s/postgres.yaml ==> expected: <true> but was: <false>
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+       org.study.k8s.KubernetesManifestTests.resource(KubernetesManifestTests.kt:140)
+       org.study.k8s.KubernetesManifestTests.assertStatefulStore(KubernetesManifestTests.kt:102)
+       org.study.k8s.KubernetesManifestTests.PostgreSQL and Redis use StatefulSets with durable claims and internal services(KubernetesManifestTests.kt:55)
+  JUnit Jupiter:KubernetesManifestTests:HPA targets ticket CPU with a bounded replica range and scale-down stabilization()
+    MethodSource [className = 'org.study.k8s.KubernetesManifestTests', methodName = 'HPA targets ticket CPU with a bounded replica range and scale-down stabilization', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: missing deploy/k8s/hpa.yaml ==> expected: <true> but was: <false>
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+       org.study.k8s.KubernetesManifestTests.resource(KubernetesManifestTests.kt:140)
+       org.study.k8s.KubernetesManifestTests.HPA targets ticket CPU with a bounded replica range and scale-down stabilization(KubernetesManifestTests.kt:64)

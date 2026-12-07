@@ -1,0 +1,40 @@
+ABORTED successful payment creates one published event and one notification(): Assumption failed: BLOCKED: failed to connect to the docker API at unix:///Users/judangs/.docker/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /Users/judangs/.docker/run/docker.sock: connect: no such file or directory
+
+ABORTED Kafka outage leaves confirmed booking and unpublished outbox then replay converges(): Assumption failed: BLOCKED: failed to connect to the docker API at unix:///Users/judangs/.docker/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /Users/judangs/.docker/run/docker.sock: connect: no such file or directory
+
+ABORTED notifier restart resumes the committed group position and catches up(): Assumption failed: BLOCKED: failed to connect to the docker API at unix:///Users/judangs/.docker/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /Users/judangs/.docker/run/docker.sock: connect: no such file or directory
+
+ABORTED duplicate delivered event does not add a notification(): Assumption failed: BLOCKED: failed to connect to the docker API at unix:///Users/judangs/.docker/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /Users/judangs/.docker/run/docker.sock: connect: no such file or directory
+
+
+Test run finished after 1520 ms
+[         3 containers found      ]
+[         0 containers skipped    ]
+[         3 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         0 containers failed     ]
+[         7 tests found           ]
+[         0 tests skipped         ]
+[         7 tests started         ]
+[         4 tests aborted         ]
+[         0 tests successful      ]
+[         3 tests failed          ]
+
+
+Failures (3):
+  JUnit Jupiter:EventConfigTests:outbox stores confirmed payload and recording of Kafka acknowledgement()
+    MethodSource [className = 'org.study.events.EventConfigTests', methodName = 'outbox stores confirmed payload and recording of Kafka acknowledgement', methodParameterTypes = '']
+    => java.lang.IllegalArgumentException: Flyway migrations are missing CREATE TABLE booking_outbox
+       org.study.events.EventConfigTests.tableDdl(EventConfigTests.kt:45)
+       org.study.events.EventConfigTests.outbox stores confirmed payload and recording of Kafka acknowledgement(EventConfigTests.kt:24)
+  JUnit Jupiter:EventConfigTests:broker relay and notifier are opt-in Compose services()
+    MethodSource [className = 'org.study.events.EventConfigTests', methodName = 'broker relay and notifier are opt-in Compose services', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Compose is missing kafka ==> expected: <true> but was: <false>
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+       org.study.events.EventConfigTests.broker relay and notifier are opt-in Compose services(EventConfigTests.kt:17)
+  JUnit Jupiter:EventConfigTests:notification event id is a database deduplication key()
+    MethodSource [className = 'org.study.events.EventConfigTests', methodName = 'notification event id is a database deduplication key', methodParameterTypes = '']
+    => java.lang.IllegalArgumentException: Flyway migrations are missing CREATE TABLE notifications
+       org.study.events.EventConfigTests.tableDdl(EventConfigTests.kt:45)
+       org.study.events.EventConfigTests.notification event id is a database deduplication key(EventConfigTests.kt:33)

@@ -1,0 +1,4 @@
+# SHA-256 snapshots taken before the chapter 6 server implementation.
+# Pre-implementation PaymentFlowTests.kt: 6847ef195a4ffd19a4f38b5ea9d5fae2f6e452bbff9d60df8832eb326cb52b4c
+# The test fixture was later rewired for the new repositories and callback controller.
+eef9a7672949b5656bd71020b399b783db71b9e7cc82b22a80c8aa955c3c4f31  chapter-6-red.txt

@@ -1,0 +1,27 @@
+.scenario-tools { padding: 24px 0; border-block-end: 1px solid var(--rule); }
+.scenario-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px 20px; }
+.scenario-heading :is(h1, h2) { color: var(--pine-deep); font-size: clamp(26px, 4vw, 38px); letter-spacing: -.06em; }
+.scenario-heading p { margin-block-start: 6px; color: var(--muted); line-height: 1.5; }
+.scenario-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-block-start: 18px; }
+.scenario-controls > div { flex: 1 1 330px; min-width: 0; max-width: 540px; }
+.scenario-controls label { display: block; margin-block-end: 6px; font-size: 14px; font-weight: 750; }
+.scenario-controls select { width: 100%; min-height: 46px; padding-inline: 10px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); background: var(--paper); font: inherit; }
+.scenario-controls :disabled { opacity: .55; }
+.scenario-instructions { margin-block-start: 18px; border-inline-start: 2px solid var(--pine); padding-inline-start: 13px; }
+.scenario-instructions h3 { font-size: 18px; }
+.scenario-instructions dl { display: grid; gap: 5px; margin-block-start: 8px; font-size: 14px; line-height: 1.5; }
+.scenario-instructions dl div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; }
+.scenario-instructions dt { color: var(--muted); }
+.scenario-instructions dd { overflow-wrap: anywhere; }
+.scenario-evidence { margin-block-start: 8px; color: var(--pine-deep); font-size: 14px; line-height: 1.5; }
+.scenario-payments { border-top: 1px solid var(--rule); padding-block-start: 16px; margin-block-start: 22px; }
+.scenario-result { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-block-start: 12px; }
+.scenario-expectation, .scenario-payments > [role="status"] { margin-block-start: 12px; color: var(--muted); line-height: 1.5; }
+.scenario-result { border-block: 1px solid var(--rule); padding-block: 14px; }
+.scenario-result strong { color: var(--pine-deep); }
+.scenario-table-wrap { overflow-x: auto; margin-block-start: 16px; padding-block-end: 4px; }
+.scenario-table { width: 100%; border-collapse: collapse; text-align: left; color: var(--ink); font-size: 14px; }
+.scenario-table caption { text-align: left; font-weight: 750; padding-block: 8px; }
+.scenario-table :is(th, td) { padding: 10px; border-block-end: 1px solid var(--rule); white-space: nowrap; }
+.scenario-table thead { background: var(--free); }
+.scenario-booking-id { font-variant-numeric: tabular-nums; }

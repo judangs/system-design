@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket 설계 읽기 · 이미지 시안 10쪽</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf4e8;color:#182e3c;font:17px/1.55 "Apple SD Gothic Neo",sans-serif}
+main{max-width:1300px;margin:auto;padding:44px 26px 60px}header{border-top:2px solid #814829;padding-top:14px}
+h1{font:clamp(34px,5vw,54px)/1.25 AppleMyungjo,serif;margin:0}p{margin:8px 0 15px}nav{display:flex;gap:22px;flex-wrap:wrap}
+a{color:#265e56;text-underline-offset:3px}a:focus-visible{outline:2px solid #814829;outline-offset:4px}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));list-style:none;gap:22px;padding:0;margin:33px 0}
+figure{margin:0}img{display:block;width:100%;height:auto;border:1px solid #d8cab6;margin-bottom:7px}small{display:block;color:#425763}
+details{margin-top:5px;font-size:14px}summary{cursor:pointer}details p{overflow-wrap:anywhere}
+@media(max-width:480px){main{padding:29px 16px}ol{grid-template-columns:1fr}}
+</style></head>
+<body><main><header><h1>Ticket 설계 읽기</h1>
+<p>150분 스터디 · 16:9 이미지 10쪽. 지면을 누르면 1920×1080 원본을 볼 수 있습니다.</p>
+<nav aria-label="지면 모음"><a href="overview-01-05.png">1–5쪽 모아 보기</a><a href="overview-06-10.png">6–10쪽 모아 보기</a></nav>
+</header><ol><li><figure><a href="pages/page-01.png" aria-label="1쪽 · 같은 좌석은 왜 한 번만 팔릴까 원본"><img width="1920" height="1080" loading="lazy" src="pages/page-01.png" alt="1쪽 · 같은 좌석은 왜 한 번만 팔릴까"></a>
+<figcaption><a href="pages/page-01.png"><strong>1쪽 · 같은 좌석은 왜 한 번만 팔릴까</strong></a><small>여는 글 · 시스템의 상태 소유권 · 0–15분</small>
+<details><summary>코드와 문서 근거</summary><p><a href="../../study.md">study.md · 60행</a> · <a href="../../../docker-compose.yml">docker-compose.yml</a></p></details></figcaption></figure></li>
+<li><figure><a href="pages/page-02.png" aria-label="2쪽 · 잠금은 홀드의 순서를, 제약은 판매를 지킨다 원본"><img width="1920" height="1080" loading="lazy" src="pages/page-02.png" alt="2쪽 · 잠금은 홀드의 순서를, 제약은 판매를 지킨다"></a>
+<figcaption><a href="pages/page-02.png"><strong>2쪽 · 잠금은 홀드의 순서를, 제약은 판매를 지킨다</strong></a><small>좌석 경합 · 트랜잭션 · 15–40분</small>
+<details><summary>코드와 문서 근거</summary><p><a href="../../../backend/src/main/kotlin/org/study/booking/BookingService.kt">BookingService.kt · 36행</a> · <a href="../../../backend/src/main/kotlin/org/study/screening/SeatRepository.kt">SeatRepository.kt · 66행</a> · <a href="../../../backend/src/main/resources/db/migration/V1__create_booking_tables.sql">V1__create_booking_tables.sql · 32행</a></p></details></figcaption></figure></li>
+<li><figure><a href="pages/page-03.png" aria-label="3쪽 · 갱신을 한 번에 끝내면 무엇이 달라질까 원본"><img width="1920" height="1080" loading="lazy" src="pages/page-03.png" alt="3쪽 · 갱신을 한 번에 끝내면 무엇이 달라질까"></a>
+<figcaption><a href="pages/page-03.png"><strong>3쪽 · 갱신을 한 번에 끝내면 무엇이 달라질까</strong></a><small>좌석 경합 · 설계 대안 · 15–40분</small>
+<details><summary>코드와 문서 근거</summary><p><a href="../../concurrency.md">concurrency.md · 12행</a> · <a href="../../../scripts/concurrency/build_variants.py">build_variants.py · 79행</a></p></details></figcaption></figure></li>
+<li><figure><a href="pages/page-04.png" aria-label="4쪽 · 응답이 유실되면 최초 수락 결과를 재현한다 원본"><img width="1920" height="1080" loading="lazy" src="pages/page-04.png" alt="4쪽 · 응답이 유실되면 최초 수락 결과를 재현한다"></a>
+<figcaption><a href="pages/page-04.png"><strong>4쪽 · 응답이 유실되면 최초 수락 결과를 재현한다</strong></a><small>결제 · 멱등성 · 40–65분</small>
+<details><summary>코드와 문서 근거</summary><p><a href="../../../backend/src/main/kotlin/org/study/booking/BookingIdempotencyRepository.kt">BookingIdempotencyRepository.kt · 23행</a> · <a href="../../../backend/src/main/kotlin/org/study/booking/BookingService.kt">BookingService.kt · 64행</a> · <a href="../../PRD.md">PRD.md · 5행</a></p></details></figcaption></figure></li>
+<li><figure><a href="pages/page-05.png" aria-label="5쪽 · 만료 뒤의 성공은 새 홀드를 바꾸지 않는다 원본"><img width="1920" height="1080" loading="lazy" src="pages/page-05.png" alt="5쪽 · 만료 뒤의 성공은 새 홀드를 바꾸지 않는다"></a>
+<figcaption><a href="pages/page-05.png"><strong>5쪽 · 만료 뒤의 성공은 새 홀드를 바꾸지 않는다</strong></a><small>결제 · 시간 경계 · 40–65분</small>
+<details><summary>코드와 문서 근거</summary><p><a href="../../../backend/src/main/kotlin/org/study/screening/SeatRepository.kt">SeatRepository.kt · 28행</a> · <a href="../../../backend/src/main/kotlin/org/study/booking/BookingService.kt">BookingService.kt · 115행</a> · <a href="../../../backend/src/test/kotlin/org/study/booking/PaymentFlowTests.kt">PaymentFlowTests.kt</a></p></details></figcaption></figure></li>
+<li><figure><a href="pages/page-06.png" aria-label="6쪽 · 대기열은 들어갈 자격을 부여한다 원본"><img width="1920" height="1080" loading="lazy" src="pages/page-06.png" alt="6쪽 · 대기열은 들어갈 자격을 부여한다"></a>
+<figcaption><a href="pages/page-06.png"><strong>6쪽 · 대기열은 들어갈 자격을 부여한다</strong></a><small>Redis · 입장 제어 · 75–95분</small>
+<details><summary>코드와 문서 근거</summary><p><a href="../../../backend/src/main/resources/redis/waiting-room.lua">waiting-room.lua · 16행</a> · <a href="../../../backend/src/main/kotlin/org/study/queue/WaitingRoom.kt">WaitingRoom.kt · 63행</a> · <a href="../../queue.md">queue.md</a></p></details></figcaption></figure></li>
+<li><figure><a href="pages/page-07.png" aria-label="7쪽 · 캐시를 지운 뒤에도 오래된 쓰기가 도착한다 원본"><img width="1920" height="1080" loading="lazy" src="pages/page-07.png" alt="7쪽 · 캐시를 지운 뒤에도 오래된 쓰기가 도착한다"></a>
+<figcaption><a href="pages/page-07.png"><strong>7쪽 · 캐시를 지운 뒤에도 오래된 쓰기가 도착한다</strong></a><small>Redis · 캐시와 정합성 · 75–95분</small>
+<details><summary>코드와 문서 근거</summary><p><a href="../../../backend/src/main/resources/redis/seat-map-fill.lua">seat-map-fill.lua · 1행</a> · <a href="../../../backend/src/main/kotlin/org/study/screening/SeatMapCache.kt">SeatMapCache.kt · 18행</a> · <a href="../../../backend/src/main/kotlin/org/study/booking/SeatTraffic.kt">SeatTraffic.kt · 23행</a> · <a href="../../cache.md">cache.md</a></p></details></figcaption></figure></li>
+<li><figure><a href="pages/page-08.png" aria-label="8쪽 · 예매가 커밋된 뒤 알림은 다시 시도할 수 있다 원본"><img width="1920" height="1080" loading="lazy" src="pages/page-08.png" alt="8쪽 · 예매가 커밋된 뒤 알림은 다시 시도할 수 있다"></a>
+<figcaption><a href="pages/page-08.png"><strong>8쪽 · 예매가 커밋된 뒤 알림은 다시 시도할 수 있다</strong></a><small>Kafka · Outbox와 복구 · 95–115분</small>
+<details><summary>코드와 문서 근거</summary><p><a href="../../../backend/src/main/kotlin/org/study/booking/BookingService.kt">BookingService.kt · 120행</a> · <a href="../../../backend/src/main/kotlin/org/study/events/BookingEventRelay.kt">BookingEventRelay.kt · 38행</a> · <a href="../../../backend/src/main/kotlin/org/study/events/BookingEventNotifier.kt">BookingEventNotifier.kt · 65행</a> · <a href="../../events.md">events.md</a></p></details></figcaption></figure></li>
+<li><figure><a href="pages/page-09.png" aria-label="9쪽 · 병목을 풀면 부하는 어디로 이동할까 원본"><img width="1920" height="1080" loading="lazy" src="pages/page-09.png" alt="9쪽 · 병목을 풀면 부하는 어디로 이동할까"></a>
+<figcaption><a href="pages/page-09.png"><strong>9쪽 · 병목을 풀면 부하는 어디로 이동할까</strong></a><small>트래픽 · 제어와 확장 · 115–140분</small>
+<details><summary>코드와 문서 근거</summary><p><a href="../../infra.md">infra.md · 5행</a> · <a href="../../capacity.md">capacity.md · 7행</a> · <a href="../../k8s.md">k8s.md · 53행</a> · <a href="../../../deploy/k8s/hpa.yaml">hpa.yaml · 10행</a></p></details></figcaption></figure></li>
+<li><figure><a href="pages/page-10.png" aria-label="10쪽 · 어떤 근거가 설계 판단을 바꿀까 원본"><img width="1920" height="1080" loading="lazy" src="pages/page-10.png" alt="10쪽 · 어떤 근거가 설계 판단을 바꿀까"></a>
+<figcaption><a href="pages/page-10.png"><strong>10쪽 · 어떤 근거가 설계 판단을 바꿀까</strong></a><small>맺는 글 · 검증 가능한 설계 판단 · 140–150분</small>
+<details><summary>코드와 문서 근거</summary><p><a href="../../study.md">study.md · 208행</a> · <a href="../../concurrency.md">concurrency.md · 18행</a> · <a href="../../PRD.md">PRD.md · 13행</a></p></details></figcaption></figure></li></ol></main></body></html>

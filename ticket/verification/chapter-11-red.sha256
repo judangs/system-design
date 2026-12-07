@@ -1,0 +1,4 @@
+# Spring/JUnit test sources as run against the pre-implementation workspace:
+# KubernetesManifestTests.kt: 33cbd4d2ac942b26719aea25098174f52ddd65177e2dc326a49d97996c680a2f
+# MinikubeSmokeTests.kt: 5d2425e2b9d364ac453e732fd8f14150643eab5d175b9a0dfdf2ce3c0c8e27cc
+4b583bcd2f5c5dc7a6d50a8af6bd43c16cd007460326f009fd5491afbb03a470  chapter-11-red.txt

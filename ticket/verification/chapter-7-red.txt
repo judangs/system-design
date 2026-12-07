@@ -1,0 +1,42 @@
+test_compose_exposes_only_the_edge_for_three_identified_apps (test_nginx_cluster.ComposeConfigTests) ... FAIL
+test_nginx_config_limits_each_user_and_returns_a_retryable_429 (test_nginx_cluster.ComposeConfigTests) ... FAIL
+test_nginx_config_targets_all_three_distinct_app_services (test_nginx_cluster.ComposeConfigTests) ... FAIL
+test_nginx_retries_safe_requests_but_disables_mutation_failover (test_nginx_cluster.ComposeConfigTests) ... FAIL
+skipped 'BLOCKED: Compose stack unavailable: failed to connect to the docker API at unix:///Users/judangs/.docker/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /Users/judangs/.docker/run/docker.sock: connect: no such file or directory'
+
+======================================================================
+FAIL: test_compose_exposes_only_the_edge_for_three_identified_apps (test_nginx_cluster.ComposeConfigTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/judangs/project/system-design/tests/infra/test_nginx_cluster.py", line 117, in test_compose_exposes_only_the_edge_for_three_identified_apps
+    self.assertTrue(APPS | {"nginx", "postgres"} <= self.services.keys())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_nginx_config_limits_each_user_and_returns_a_retryable_429 (test_nginx_cluster.ComposeConfigTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/judangs/project/system-design/tests/infra/test_nginx_cluster.py", line 142, in test_nginx_config_limits_each_user_and_returns_a_retryable_429
+    self.assertTrue(NGINX_CONFIG.is_file(), "nginx config is missing")
+AssertionError: False is not true : nginx config is missing
+
+======================================================================
+FAIL: test_nginx_config_targets_all_three_distinct_app_services (test_nginx_cluster.ComposeConfigTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/judangs/project/system-design/tests/infra/test_nginx_cluster.py", line 128, in test_nginx_config_targets_all_three_distinct_app_services
+    self.assertTrue(NGINX_CONFIG.is_file(), "nginx config is missing")
+AssertionError: False is not true : nginx config is missing
+
+======================================================================
+FAIL: test_nginx_retries_safe_requests_but_disables_mutation_failover (test_nginx_cluster.ComposeConfigTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/judangs/project/system-design/tests/infra/test_nginx_cluster.py", line 134, in test_nginx_retries_safe_requests_but_disables_mutation_failover
+    self.assertTrue(NGINX_CONFIG.is_file(), "nginx config is missing")
+AssertionError: False is not true : nginx config is missing
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.673s
+
+FAILED (failures=4, skipped=1)

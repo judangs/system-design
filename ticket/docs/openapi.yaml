@@ -1,0 +1,394 @@
+openapi: 3.0.3
+info:
+  title: Ticket Booking API
+  version: 0.5.0
+paths:
+  /api/performances:
+    get:
+      operationId: listPerformances
+      parameters:
+        - $ref: '#/components/parameters/OptionalUserId'
+      responses:
+        '200':
+          description: Performance list
+          headers:
+            X-App-Id: { $ref: '#/components/headers/AppId' }
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Performance' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /api/local-demo:
+    get:
+      operationId: getLocalDemoStatus
+      responses:
+        '200':
+          description: Availability of the local test reset API
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LocalDemoStatus' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /api/local-demo/reset:
+    post:
+      operationId: resetLocalDemo
+      security: [{ UserId: [] }]
+      responses:
+        '200':
+          description: The newly active local booking round
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Performance' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404':
+          description: Local booking tests are disabled
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /api/performances/{performanceId}/seats:
+    parameters:
+      - $ref: '#/components/parameters/PerformanceId'
+    get:
+      operationId: getSeatMap
+      security: [{ UserId: [], AdmissionToken: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/SeatMapResponse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/AdmissionForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '410': { $ref: '#/components/responses/DemoRoundReset' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /concerts/{performanceId}/seats:
+    parameters:
+      - $ref: '#/components/parameters/PerformanceId'
+    get:
+      operationId: getConcertSeatMap
+      security: [{ UserId: [], AdmissionToken: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/SeatMapResponse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/AdmissionForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '410': { $ref: '#/components/responses/DemoRoundReset' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /concerts/{performanceId}/queue:
+    parameters:
+      - $ref: '#/components/parameters/PerformanceId'
+    post:
+      operationId: joinConcertQueue
+      security: [{ UserId: [] }]
+      responses:
+        '200':
+          description: The caller's stable queue ticket number, including when joining again
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QueueTicket' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '410': { $ref: '#/components/responses/DemoRoundReset' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { $ref: '#/components/responses/QueueUnavailable' }
+  /concerts/{performanceId}/queue/me:
+    parameters:
+      - $ref: '#/components/parameters/PerformanceId'
+    get:
+      operationId: getMyConcertQueuePosition
+      security: [{ UserId: [] }]
+      responses:
+        '200':
+          description: Queue position and a valid admission token if the caller's turn has arrived
+          headers:
+            Retry-After:
+              description: Recommended interval before polling the queue again, in seconds
+              schema: { type: integer, minimum: 1 }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QueuePosition' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '410': { $ref: '#/components/responses/DemoRoundReset' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { $ref: '#/components/responses/QueueUnavailable' }
+  /api/performances/{performanceId}/seats/{seatId}/holds:
+    parameters:
+      - $ref: '#/components/parameters/PerformanceId'
+      - $ref: '#/components/parameters/SeatId'
+    post:
+      operationId: holdSeat
+      security: [{ UserId: [], AdmissionToken: [] }]
+      responses:
+        '200':
+          description: Existing active hold of the same user, with the original id and expiration
+          headers:
+            X-App-Id: { $ref: '#/components/headers/AppId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Hold' }
+        '201':
+          description: Hold created for five minutes
+          headers:
+            X-App-Id: { $ref: '#/components/headers/AppId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Hold' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/AdmissionForbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '410': { $ref: '#/components/responses/DemoRoundReset' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /api/performances/{performanceId}/seats/{seatId}/holds/{holdId}/confirm:
+    parameters:
+      - $ref: '#/components/parameters/PerformanceId'
+      - $ref: '#/components/parameters/SeatId'
+      - name: holdId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: Idempotency-Key
+        in: header
+        required: true
+        description: Scoped to X-User-Id. The same key and target replay the original accepted HTTP status and body.
+        schema: { type: string, minLength: 1, maxLength: 128 }
+    post:
+      operationId: confirmBooking
+      security: [{ UserId: [] }]
+      responses:
+        '200':
+          description: A new key was used for the caller's already confirmed booking, or replays that accepted response
+          headers:
+            X-App-Id: { $ref: '#/components/headers/AppId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '202':
+          description: Payment pending, or a replay of the original accepted pending response
+          headers:
+            X-App-Id: { $ref: '#/components/headers/AppId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403':
+          description: The active hold belongs to another user
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '410': { $ref: '#/components/responses/DemoRoundReset' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /api/mock-payments/{bookingId}/callback:
+    parameters:
+      - name: bookingId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: processMockPaymentCallback
+      security: [{ MockPaymentToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MockPaymentCallback' }
+      responses:
+        '200':
+          description: Callback processed or replayed. Successful payments with an expired or replaced hold are marked REFUND_REQUIRED. A newly confirmed booking records an event for asynchronous notification.
+          headers:
+            X-App-Id: { $ref: '#/components/headers/AppId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403':
+          description: Mock payment callback token missing or invalid
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '415':
+          description: The callback requires an application/json request body
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+components:
+  headers:
+    AppId:
+      description: Application instance that produced the response
+      schema: { type: string, example: app2 }
+    CacheStatus:
+      description: HIT when served from Redis; MISS for a PostgreSQL read, including Redis outages
+      schema: { type: string, enum: [HIT, MISS] }
+  securitySchemes:
+    UserId:
+      type: apiKey
+      in: header
+      name: X-User-Id
+      description: Non-blank user identifier used in place of login for the prototype. Queue operations accept up to 128 characters.
+    AdmissionToken:
+      type: apiKey
+      in: header
+      name: X-Admission-Token
+      description: Signed two-minute admission bound to the requesting user and performance
+    MockPaymentToken:
+      type: apiKey
+      in: header
+      name: X-Mock-Payment-Token
+      description: Shared token for the local mock payment provider
+  parameters:
+    OptionalUserId:
+      name: X-User-Id
+      in: header
+      description: Optional user identifier used for the edge rate limit
+      required: false
+      schema: { type: string }
+    PerformanceId:
+      name: performanceId
+      in: path
+      required: true
+      schema: { type: string }
+    SeatId:
+      name: seatId
+      in: path
+      required: true
+      schema: { type: string }
+  responses:
+    AdmissionForbidden:
+      description: Admission token missing, invalid, expired, or issued for a different user or performance
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    QueueUnavailable:
+      description: The queue store is temporarily unavailable
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    SeatMapResponse:
+      description: Seat map with expired holds shown as AVAILABLE. Both seat map paths share the same Redis cache.
+      headers:
+        X-App-Id: { $ref: '#/components/headers/AppId' }
+        X-Cache: { $ref: '#/components/headers/CacheStatus' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/SeatMap' }
+    RateLimited:
+      description: The edge rate limit was exceeded for this user
+      headers:
+        Retry-After:
+          description: Seconds to wait before retrying
+          schema: { type: integer, minimum: 1, example: 1 }
+      content:
+        application/problem+json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Problem'
+              - type: object
+                required: [status, code]
+                properties:
+                  status: { type: integer, enum: [429] }
+                  code: { type: string, enum: [RATE_LIMITED] }
+    BadRequest:
+      description: Missing or invalid user header, idempotency key, resource ID, or callback body
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NotFound:
+      description: Performance, seat, payment attempt, or queue entry not found
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Conflict:
+      description: Seat unavailable, no matching active hold, key reused for a different request, or conflicting callback outcome
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    DemoRoundReset:
+      description: The local booking round was reset. Fetch the performance list to find the active round.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    LocalDemoStatus:
+      type: object
+      required: [enabled]
+      properties:
+        enabled: { type: boolean }
+    QueueTicket:
+      type: object
+      required: [ticketNumber]
+      properties:
+        ticketNumber: { type: integer, format: int64, minimum: 1 }
+    QueuePosition:
+      type: object
+      required: [ticketNumber, servingNumber, peopleAhead, retryAfterSeconds, admissionToken, admissionExpiresAt]
+      properties:
+        ticketNumber: { type: integer, format: int64, minimum: 1 }
+        servingNumber: { type: integer, format: int64, minimum: 0 }
+        peopleAhead: { type: integer, format: int64, minimum: 0 }
+        retryAfterSeconds: { type: integer, minimum: 1 }
+        admissionToken: { type: string, nullable: true }
+        admissionExpiresAt: { type: string, format: date-time, nullable: true }
+    Performance:
+      type: object
+      required: [id, title, startsAt]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        startsAt: { type: string, format: date-time }
+        localDemo:
+          type: boolean
+          description: Indicates the active performance for local booking tests. Omitted for other performances.
+    SeatStatus:
+      type: string
+      enum: [AVAILABLE, HELD, SOLD]
+    SeatView:
+      type: object
+      required: [id, row, number, status]
+      properties:
+        id: { type: string }
+        row: { type: string }
+        number: { type: integer }
+        status: { $ref: '#/components/schemas/SeatStatus' }
+    SeatMap:
+      type: object
+      required: [performanceId, seats]
+      properties:
+        performanceId: { type: string }
+        seats:
+          type: array
+          items: { $ref: '#/components/schemas/SeatView' }
+    Hold:
+      type: object
+      required: [id, performanceId, seatId, expiresAt]
+      properties:
+        id: { type: string, format: uuid }
+        performanceId: { type: string }
+        seatId: { type: string }
+        expiresAt: { type: string, format: date-time }
+    Booking:
+      type: object
+      required: [id, performanceId, seatId, status, confirmedAt]
+      properties:
+        id: { type: string, format: uuid }
+        performanceId: { type: string }
+        seatId: { type: string }
+        status:
+          type: string
+          enum: [PENDING, CONFIRMED, FAILED, REFUND_REQUIRED]
+        confirmedAt: { type: string, format: date-time, nullable: true }
+    MockPaymentCallback:
+      type: object
+      required: [outcome]
+      properties:
+        outcome: { type: string, enum: [SUCCESS, FAILURE] }
+    Problem:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }

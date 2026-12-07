@@ -1,0 +1,12 @@
+{
+  "name": "ticket-browser-acceptance",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:scenarios": "playwright test --config=playwright.scenarios.config.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.0"
+  }
+}

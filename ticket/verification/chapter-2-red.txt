@@ -1,0 +1,8 @@
+$ python3 ticket/scripts/contract_smoke.py
+RED: GET /api/performances: server unreachable ([Errno 1] Operation not permitted)
+exit=1
+$ JUnit: TicketApplicationTests against the pre-PostgreSQL implementation
+[         3 tests successful      ]
+[         1 tests failed          ]
+    => java.lang.AssertionError: JSON path "$.length()" expected:<1> but was:<2>
+exit=1
